@@ -1,0 +1,22 @@
+
+> sramo@1.0.0 dev:server
+> npm run dev -w packages/server
+
+
+> @sramo/server@1.0.0 dev
+> tsx watch src/index.ts
+
+TMDB API key loaded from config.js
+[ProviderRegistry] Metadata provider registered: TMDB v1.0.0
+[ProviderRegistry] Subtitle provider registered: OpenSubtitles v1.0.0
+[AddonManager] Registered manifest — ID: org.sramo.builtin, Name: SRAMO Library, Resources: [catalog, meta, stream], Types: [movie, series]
+[AddonManager] Registered manifest — ID: com.stremio.torrentio.addon, Name: Torrentio, Resources: [stream], Types: [movie, series, anime, other]
+[AddonManager] Client created for com.stremio.torrentio.addon -> https://torrentio.strem.fun/manifest.json
+[AddonManager] Registered manifest — ID: community.opensubtitlesv3.pro, Name: opensubtitles PRO, Resources: [subtitles], Types: [movie, series]
+[AddonManager] Client created for community.opensubtitlesv3.pro -> https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJhcmFiaWMiXSwic291cmNlIjoiYWxsIiwiYWlUcmFuc2xhdGVkIjpmYWxzZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9
+[Server] Registered addons (3):
+  org.sramo.builtin — resources=[catalog, meta, stream] system=false
+  com.stremio.torrentio.addon — resources=[stream] system=false
+  community.opensubtitlesv3.pro — resources=[subtitles] system=false
+SRAMO running on http://localhost:13470
+API: http://localhost:13470/api

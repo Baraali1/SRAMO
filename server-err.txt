@@ -1,0 +1,19 @@
+Server error: Error: listen EADDRINUSE: address already in use :::13470
+    at Server.setupListenHandle [as _listen2] (node:net:2008:16)
+    at listenInCluster (node:net:2065:12)
+    at Server.listen (node:net:2170:7)
+    at app.listen (C:\Users\albar\Desktop\travel\sramo\node_modules\express\lib\application.js:605:24)
+    at SramoServer.start (C:\Users\albar\Desktop\travel\sramo\packages\server\src\index.ts:157:28) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 13470
+}
+npm error Lifecycle script `dev` failed with error:
+npm error code 4294967295
+npm error path C:\Users\albar\Desktop\travel\sramo\packages\server
+npm error workspace @sramo/server@1.0.0
+npm error location C:\Users\albar\Desktop\travel\sramo\packages\server
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx watch src/index.ts
