@@ -1,70 +1,24 @@
 {
-  "name": "sramo",
+  "name": "@sramo/server",
   "version": "1.0.0",
   "private": true,
-  "main": "tmdb-client/main.js",
-  "description": "Open-source media streaming platform inspired by Stremio",
-  "workspaces": [
-    "packages/*"
-  ],
+  "type": "module",
+  "main": "./dist/index.js",
   "scripts": {
-    "build": "npm run build --workspaces",
-    "dev": "concurrently \"npm run dev -w packages/server\" \"npm run dev -w packages/web\"",
-    "dev:server": "npm run dev -w packages/server",
-    "dev:web": "npm run dev -w packages/web",
-    "dev:desktop": "npm run dev -w packages/desktop",
-    "build:core": "npm run build -w packages/core",
-    "build:server": "npm run build -w packages/server",
-    "build:web": "npm run build -w packages/web",
-    "electron:start": "electron .",
-    "electron:dev": "cross-env ELECTRON_DEV=true electron .",
-    "electron:build": "npm run build:web && electron-builder --win",
-    "electron:package": "electron-builder --win --publish never"
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
   },
-  "build": {
-    "appId": "com.sramo.app",
-    "productName": "SRAMO",
-    "directories": {
-      "output": "dist-electron"
-    },
-    "files": [
-      "tmdb-client/**/*",
-      "packages/server/**/*",
-      "packages/core/**/*",
-      "packages/web/dist/**/*",
-      "node_modules/**/*"
-    ],
-    "extraResources": [
-      {
-        "from": "packages/web/dist",
-        "to": "web/dist"
-      }
-    ],
-    "win": {
-      "target": "portable",
-      "icon": "packages/web/public/favicon.ico",
-      "artifactName": "SRAMO-${version}.${ext}",
-      "signAndEditExecutable": false
-    },
-    "portable": {
-      "artifactName": "SRAMO-Portable-${version}.${ext}"
-    }
-  },
-  "author": "SRAMO",
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "dotenv": "^17.4.2",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.6.3",
-    "react-virtuoso": "^4.18.7"
+    "@sramo/core": "1.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "webtorrent": "^3.0.16"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
-    "@types/jsonwebtoken": "^9.0.10",
-    "concurrently": "^9.1.0",
-    "cross-env": "^7.0.3",
-    "electron": "^42.3.3",
-    "electron-builder": "^24.13.3",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }
 }
